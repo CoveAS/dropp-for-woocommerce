@@ -59,10 +59,6 @@ class Shipping_Item_Meta {
 	/**
 	 * Validate location
 	 *
-	 * The methods come from the session, because WooCommerce builds the
-	 * order shipping lines from the session. The posted shipping_method
-	 * can be missing, and then the session still holds the method.
-	 *
 	 * @param array $data   Posted data.
 	 * @param WP_Error $errors Error object.
 	 */
@@ -70,7 +66,6 @@ class Shipping_Item_Meta {
 		$shipping_methods    = (array) WC()->session->get( 'chosen_shipping_methods' );
 		$validation_required = false;
 		foreach ( $shipping_methods as $method_id ) {
-			// Only the pickup methods need a location.
 			if ( preg_match( '/^dropp_is(_oca)?:\d+$/', (string) $method_id ) ) {
 				$validation_required = true;
 			}

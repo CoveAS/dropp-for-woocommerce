@@ -190,6 +190,7 @@ $cleaner->removeFiles([
 	'dev-warnings.php',
 	'README.md',
 	'CONTRIBUTING.md',
+	'CLAUDE.md',
 	'package.json',
 	'package.lock',
 	'webpack.mix.js',

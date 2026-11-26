@@ -164,7 +164,7 @@ if ( ! preg_match( '/\sVERSION\s+=\s+\'' . $esc_version . '\';/', $content, $mat
 
 // Cleanup
 `find . -name ".DS_Store" -type d -delete`;
-`rm -rf update-pdf-packages.php .idea .git .gitignore composer.json svn-publisher.php README.md CONTRIBUTING.md`;
+`rm -rf update-pdf-packages.php .idea .git .gitignore composer.json svn-publisher.php README.md CONTRIBUTING.md CLAUDE.md`;
 `rm -rf tags node_modules package.json package.lock webpack.mix.js`;
 
 if ( file_exists( '.gitignore' ) ) {

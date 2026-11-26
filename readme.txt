@@ -4,12 +4,12 @@ License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 Tags: Shipping, WooCommerce, Iceland
 Requires at least: 5.2
-Tested up to: 6.9.4
+Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
 WC requires at least: 3.8.1
-WC tested up to: 10.6.2
-Stable tag: 2.1.18
+WC tested up to: 11.3.1
+Stable tag: 2.1.19
 
 Seamlessly integrate your shipping with Dropp for delivery in Iceland using this WordPress plugin.
 Requires a Dropp account. Sign up [here](https://www.dropp.is/stofna-adgang).
@@ -66,6 +66,11 @@ In most cases yes, but we cannot guarantee compatability with every plugin.
 If you experience any problems using this plugin alongside another plugin then please create a support ticket.
 
 == Changelog ==
+
+= 2.1.19 =
+
+* Checkout now requires a Dropp location also when the checkout form does not post the shipping method
+* Dropp rates are sorted at priority 1000, so other plugins can sort the rates after Dropp
 
 = 2.1.18 =
 

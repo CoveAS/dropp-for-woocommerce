@@ -29,6 +29,11 @@ export default {
 			}
 			return classes.join(' ');
 		},
+		// The page shows one menu for each consignment, and each dropdown
+		// must anchor to its own menu.
+		anchor_name: function () {
+			return '--dropp-menu-' + this.consignment.id;
+		},
 		is_initial: function () {
 			return this.consignment.dropp_order_id && this.consignment.status === 'initial';
 		},
@@ -41,6 +46,19 @@ export default {
 			return html;
 		}
 	},
+	watch: {
+		show_context: function (show) {
+			const dropdown = this.$refs.dropdown;
+			if (!dropdown) {
+				return;
+			}
+			if (show) {
+				dropdown.showPopover();
+			} else if (dropdown.matches(':popover-open')) {
+				dropdown.hidePopover();
+			}
+		},
+	},
 	mounted: function () {
 		if (!window._dropp_closers) {
 			window._dropp_closers = [];
@@ -51,7 +69,7 @@ export default {
 	},
 	beforeDestroy() {
 		document.removeEventListener('click', this.handleClickOutside, true);
-		document.addEventListener('keydown', this.handleKeyDown, true);
+		document.removeEventListener('keydown', this.handleKeyDown, true);
 	},
 	methods: {
 		handleKeyDown(event) {
@@ -152,6 +170,7 @@ export default {
 	<div
 		:class="context_class"
 		class="dropp-context-menu"
+		:style="{ anchorName: anchor_name }"
 		v-if="consignment.dropp_order_id"
 	>
 		<div class="dropp-context-menu__main">
@@ -162,7 +181,12 @@ export default {
 						<context-button/>
 					</span>
 		</div>
-		<div class="dropp-context-menu__dropdown">
+		<div
+			class="dropp-context-menu__dropdown"
+			ref="dropdown"
+			popover="manual"
+			:style="{ positionAnchor: anchor_name }"
+		>
 			<div class="dropp-context__overlay" v-show="loading">
 				<loader/>
 			</div>
@@ -282,27 +306,26 @@ export default {
 	}
 
 	&__dropdown {
-		display: none;
-		position: absolute;
-		top: 110%;
+		// A popover sits in the top layer, so the overflow of the meta box
+		// cannot clip it. A browser without anchor positioning shows it in
+		// the center of the screen.
+		position: fixed;
+		inset: auto;
+		top: calc(anchor(bottom) + 4px);
+		right: calc(anchor(right) - 14px);
 		margin: 0;
-		right: -14px;
 		min-width: 211px;
 		max-width: 220px;
 		background: #fff;
+		color: inherit;
 		padding: 8px;
 		border-radius: 4px;
-		z-index: 999;
 		border: 1px solid #d1d5db;
 		box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 	}
 
 	&--show {
 		z-index: 3;
-
-		.dropp-context-menu__dropdown {
-			display: block;
-		}
 
 		.dropp-context-menu__main {
 			border-bottom-left-radius: 0;

@@ -32,7 +32,7 @@
 		>
 			<div class="dropp-actions">
 				<download :consignment="consignment"/>
-				<context :consignment="consignment"/>
+				<context :consignment="consignment" @loading="loading = $event"/>
 			</div>
 		</td>
 	</tr>

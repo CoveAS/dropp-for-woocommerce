@@ -13,7 +13,7 @@
 					{{ consignment.products.length }} {{ consignment.products.length === 1 ? i18n.product : i18n.products }}
 				</div>
 			</div>
-			<context :consignment="consignment"/>
+			<context :consignment="consignment" @loading="loading = $event"/>
 		</div>
 		<div class="dropp-consignment-card__content">
 			<div class="dropp-consignment-card__row">

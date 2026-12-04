@@ -47,6 +47,9 @@ export default {
 		}
 	},
 	watch: {
+		loading: function (loading) {
+			this.$emit('loading', loading);
+		},
 		show_context: function (show) {
 			const dropdown = this.$refs.dropdown;
 			if (!dropdown) {

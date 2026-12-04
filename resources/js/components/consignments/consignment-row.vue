@@ -18,8 +18,10 @@
 			</div>
 		</td>
 		<td class="dropp-consignment__status">
-			<span v-show="!loading" v-html="status"></span>
-			<loader v-show="loading"></loader>
+			<span class="dropp-status">
+				<span :style="{ visibility: loading ? 'hidden' : null }" v-html="status"></span>
+				<loader v-show="loading" class="lds-ring--cover"></loader>
+			</span>
 		</td>
 		<td class="dropp-consignment__created">
 			<time-ago :value="consignment.created_at"/>
@@ -39,6 +41,11 @@
 </template>
 
 <style scoped lang="scss">
+
+.dropp-status {
+	position: relative;
+	display: inline-block;
+}
 
 .dropp-actions {
 	display: flex;

@@ -19,8 +19,10 @@
 			<div class="dropp-consignment-card__row">
 				<div class="dropp-consignment-card__label" v-html="i18n.status + ':'"></div>
 				<div class="dropp-consignment-card__value">
-					<span v-show="!loading" v-html="status"></span>
-					<loader v-show="loading"></loader>
+					<span class="dropp-status">
+						<span :style="{ visibility: loading ? 'hidden' : null }" v-html="status"></span>
+						<loader v-show="loading" class="lds-ring--cover"></loader>
+					</span>
 				</div>
 			</div>
 			<div class="dropp-consignment-card__row">
@@ -96,6 +98,11 @@
 	justify-content: space-between;
 	align-items: center;
 	padding: 8px 0;
+}
+
+.dropp-status {
+	position: relative;
+	display: inline-block;
 }
 
 .dropp-consignment-card__label {

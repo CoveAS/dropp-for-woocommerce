@@ -9,6 +9,14 @@
 		width: 20px;
 		height: 20px;
 	}
+	// Shows the ring over the content it replaces, so the size of the
+	// content does not change. The parent must be position: relative.
+	.lds-ring--cover {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
 	.lds-ring div {
 		box-sizing: border-box;
 		display: block;

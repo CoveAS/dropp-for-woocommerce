@@ -45,6 +45,7 @@ jQuery( ( $ ) => {
 					data: {
 						action: 'dropp_get_instance_prices',
 						instance_id: instance_id,
+						dropp_nonce: _dropp.nonce,
 					},
 					success: loaded_prices(price_inputs),
 					error: loading_error,

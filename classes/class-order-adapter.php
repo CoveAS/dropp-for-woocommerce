@@ -255,7 +255,7 @@ class Order_Adapter {
 				$consignment_ids[] = $consignment->id;
 			}
 		}
-		return admin_url( 'admin-ajax.php?action=dropp_pdf_merge&consignment_ids=' . implode( ',', $consignment_ids ) );
+		return admin_url( 'admin-ajax.php?action=dropp_pdf_merge&consignment_ids=' . implode( ',', $consignment_ids ) . '&dropp_nonce=' . wp_create_nonce( 'dropp' ) );
 	}
 
 	/**

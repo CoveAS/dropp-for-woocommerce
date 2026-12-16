@@ -184,7 +184,7 @@ export default {
 	},
 	methods: {
 		download_url: function (barcode) {
-			let url = _dropp.ajaxurl + '?action=dropp_pdf_single&consignment_id=' + this.consignment_id;
+			let url = _dropp.ajaxurl + '?action=dropp_pdf_single&consignment_id=' + this.consignment_id + '&dropp_nonce=' + _dropp.nonce;
 			if (barcode) {
 				url += '&barcode=' + barcode;
 			}
@@ -201,6 +201,7 @@ export default {
 				data: {
 					action: 'dropp_get_pdf_list',
 					consignment_id: this.consignment_id,
+					dropp_nonce: _dropp.nonce,
 				},
 				success: this.success,
 				error: this.error_handler,
@@ -218,6 +219,7 @@ export default {
 				data: {
 					action: 'dropp_add_extra_pdf',
 					consignment_id: this.consignment_id,
+					dropp_nonce: _dropp.nonce,
 				},
 				success: this.success,
 				error: this.error_handler,
@@ -234,6 +236,7 @@ export default {
 				data: {
 					action: 'dropp_delete_extra_pdf',
 					consignment_id: this.consignment_id,
+					dropp_nonce: _dropp.nonce,
 					barcode: barcode
 				},
 				success: this.success,

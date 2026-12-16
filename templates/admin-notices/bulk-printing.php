@@ -11,7 +11,7 @@
 namespace Dropp;
 
 if ( ! empty( $consignment_ids ) ) {
-	$url = admin_url( 'admin-ajax.php?action=dropp_pdf_merge&consignment_ids=' . implode( ',', $consignment_ids ) );
+	$url = admin_url( 'admin-ajax.php?action=dropp_pdf_merge&consignment_ids=' . implode( ',', $consignment_ids ) . '&dropp_nonce=' . wp_create_nonce( 'dropp' ) );
 	$message = __( 'Click here to download PDF labels for orders:' );
 	echo '<div class="updated"><p><a target="_blank" href="' . esc_attr( $url ) . '">' . esc_html( $message . ' ' . implode( ', ', $dropp_order_ids ) ) . '</a></p></div>';
 } else {

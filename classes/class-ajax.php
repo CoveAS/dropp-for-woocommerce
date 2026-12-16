@@ -98,7 +98,27 @@ class Ajax {
 	}
 
 	/**
-	 * Dropp booking
+	 * Admin request verification
+	 *
+	 * WordPress runs wp_ajax_* handlers for every logged-in user, shop customers included.
+	 *
+	 * @param string $method 'post' or 'get', where to read the nonce from.
+	 */
+	public static function admin_verification( string $method = 'post' ): void {
+		if ( ! current_user_can( 'edit_shop_orders' ) ) {
+			wp_send_json(
+				[
+					'status'  => 'error',
+					'message' => __( 'You do not have permission to do this.', 'dropp-for-woocommerce' ),
+				],
+				403
+			);
+		}
+		self::nonce_verification( $method );
+	}
+
+	/**
+	 * Nonce verification
 	 */
 	public static function nonce_verification( $method = 'post' ): void {
 		if ( 'post' === $method ) {
@@ -123,7 +143,7 @@ class Ajax {
 	 * @throws Exception
 	 */
 	public static function dropp_booking(): void {
-		self::nonce_verification();
+		self::admin_verification();
 		$order_item_id = filter_input( INPUT_POST, 'order_item_id', FILTER_DEFAULT );
 		if ( empty( $order_item_id ) || ! ctype_digit( $order_item_id ) ) {
 			wp_send_json(
@@ -248,7 +268,7 @@ class Ajax {
 	 * @throws Exception
 	 */
 	public static function dropp_book_order(): void {
-		self::nonce_verification();
+		self::admin_verification();
 		$order_id   = filter_input( INPUT_POST, 'order_id', FILTER_DEFAULT );
 		if (! ctype_digit($order_id)) {
 			wp_send_json(
@@ -321,6 +341,7 @@ class Ajax {
 	 * Dropp status update
 	 */
 	public static function dropp_status_update(): void {
+		self::admin_verification( 'get' );
 		$consignment_id = filter_input( INPUT_GET, 'consignment_id', FILTER_DEFAULT );
 		$consignment    = Dropp_Consignment::find( $consignment_id );
 		try {
@@ -360,7 +381,7 @@ class Ajax {
 	 * Dropp cancel booking
 	 */
 	public static function dropp_cancel(): void {
-		self::nonce_verification( 'get' );
+		self::admin_verification( 'get' );
 		$consignment_id = filter_input( INPUT_GET, 'consignment_id', FILTER_DEFAULT );
 		$consignment    = Dropp_Consignment::find( $consignment_id );
 		try {
@@ -390,6 +411,7 @@ class Ajax {
 	 * Dropp pdf
 	 */
 	public static function dropp_pdf(): void {
+		self::admin_verification( 'get' );
 		$consignment_id = filter_input( INPUT_GET, 'consignment_id', FILTER_DEFAULT );
 		self::dropp_pdf_consignment( $consignment_id );
 	}
@@ -399,6 +421,7 @@ class Ajax {
 	 * @throws Exception
 	 */
 	public static function dropp_pdf_single(): void {
+		self::admin_verification( 'get' );
 		$consignment_id = filter_input( INPUT_GET, 'consignment_id', FILTER_DEFAULT );
 		$barcode        = filter_input( INPUT_GET, 'barcode', FILTER_DEFAULT );
 		$consignment    = Dropp_Consignment::find( $consignment_id );
@@ -446,6 +469,7 @@ class Ajax {
 	 * @throws Exception Exception.
 	 */
 	public static function dropp_pdf_merge() {
+		self::admin_verification( 'get' );
 		$consignment_ids = filter_input( INPUT_GET, 'consignment_ids', FILTER_DEFAULT );
 		$consignment_ids = explode( ',', $consignment_ids );
 		$consignment_ids = array_map( 'trim', $consignment_ids );
@@ -511,6 +535,7 @@ class Ajax {
 	 * Dropp get pdf list
 	 */
 	public static function dropp_get_pdf_list() {
+		self::admin_verification( 'get' );
 		$consignment_id = filter_input( INPUT_GET, 'consignment_id', FILTER_DEFAULT );
 		self::json_pdf_list( $consignment_id, 'list' );
 	}
@@ -519,6 +544,7 @@ class Ajax {
 	 * Dropp add extra pdf
 	 */
 	public static function dropp_add_extra_pdf() {
+		self::admin_verification( 'get' );
 		$consignment_id = filter_input( INPUT_GET, 'consignment_id', FILTER_DEFAULT );
 		self::json_pdf_list( $consignment_id, 'add_extra' );
 	}
@@ -527,6 +553,7 @@ class Ajax {
 	 * Dropp delete extra pdf
 	 */
 	public static function dropp_delete_extra_pdf() {
+		self::admin_verification( 'get' );
 		$consignment_id = filter_input( INPUT_GET, 'consignment_id', FILTER_DEFAULT );
 		$barcode        = filter_input( INPUT_GET, 'barcode', FILTER_DEFAULT );
 		self::json_pdf_list( $consignment_id, 'delete_extra', $barcode );
@@ -534,6 +561,7 @@ class Ajax {
 
 	public static function dropp_get_instance_prices(): void
 	{
+		self::admin_verification( 'get' );
 		$instance_id = filter_input( INPUT_GET, 'instance_id', FILTER_DEFAULT );
 		$shipping_instance = (new Get_Shipping_Instance_Data_Action)($instance_id);
 
@@ -544,6 +572,7 @@ class Ajax {
 
 	public static function dropp_dismiss_admin_notice(): void
 	{
+		self::admin_verification();
 		$notice_code = filter_input( INPUT_POST, 'notice_code', FILTER_DEFAULT );
 		if (is_null($notice_code)) {
 			wp_die(

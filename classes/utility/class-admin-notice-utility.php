@@ -62,6 +62,7 @@ class Admin_Notice_Utility
 			return '';
 		}
 		$ajaxurl = admin_url('admin-ajax.php');
+		$nonce   = wp_create_nonce('dropp');
 		return <<<HTML
 <script>jQuery(
 	function($) {
@@ -71,6 +72,7 @@ class Admin_Notice_Utility
             console.log('yo');
 			$.post('$ajaxurl', {
 				action: 'dropp_dismiss_admin_notice',
+				dropp_nonce: '$nonce',
 				notice_code: $(this).closest('.dropp-admin-notice').prop('id'),
 			});
 		});

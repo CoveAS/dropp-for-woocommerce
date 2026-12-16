@@ -15,7 +15,7 @@ export default {
 			if (!consignment.dropp_order_id) {
 				return;
 			}
-			return _dropp.ajaxurl + '?action=dropp_pdf&consignment_id=' + consignment.id;
+			return _dropp.ajaxurl + '?action=dropp_pdf&consignment_id=' + consignment.id + '&dropp_nonce=' + _dropp.nonce;
 		},
 	}
 };

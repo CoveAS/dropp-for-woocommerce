@@ -110,6 +110,7 @@ export default {
 				data: {
 					action: 'dropp_status_update',
 					consignment_id: this.consignment.id,
+					dropp_nonce: _dropp.nonce,
 				},
 				success: this.success,
 				error: this.error,

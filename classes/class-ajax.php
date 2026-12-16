@@ -31,7 +31,6 @@ class Ajax {
 		add_action( 'wp_ajax_dropp_book_order', __CLASS__ . '::dropp_book_order' );
 		add_action( 'wp_ajax_dropp_status_update', __CLASS__ . '::dropp_status_update' );
 		add_action( 'wp_ajax_dropp_cancel', __CLASS__ . '::dropp_cancel' );
-		add_action( 'wp_ajax_dropp_update', __CLASS__ . '::dropp_update' );
 		add_action( 'wp_ajax_dropp_pdf', __CLASS__ . '::dropp_pdf' );
 		add_action( 'wp_ajax_dropp_pdf_single', __CLASS__ . '::dropp_pdf_single' );
 		add_action( 'wp_ajax_dropp_pdf_merge', __CLASS__ . '::dropp_pdf_merge' );

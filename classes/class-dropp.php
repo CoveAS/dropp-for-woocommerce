@@ -9,7 +9,6 @@ namespace Dropp;
 
 use Dropp\Shipping_Method\Shipping_Method;
 use Dropp\Utility\Zone_Utility;
-use WC_Order;
 use WC_Shipping;
 use WC_Shipping_Zones;
 
@@ -50,7 +49,6 @@ class Dropp {
 
 		add_action( 'admin_init', __CLASS__ . '::admin_init' );
 		add_filter( 'woocommerce_shipping_methods', __CLASS__ . '::add_shipping_method' );
-		add_action( 'woocommerce_before_order_object_save', __CLASS__ . '::maybe_convert_dropp_order_ids' );
 		// Toggle between dropp outside and inside capital area.
 		add_filter( 'woocommerce_shipping_chosen_method', __CLASS__ . '::oca_toggle', 1138, 3 );
 		// Add settings link on plugin page.
@@ -187,17 +185,6 @@ class Dropp {
 		}
 
 		$zone->add_shipping_method( 'dropp_is_oca' );
-	}
-
-
-	/**
-	 * @param WC_Order $order Order.
-	 */
-	public static function maybe_convert_dropp_order_ids( $order ): void
-	{
-		$adapter = new Order_Adapter( $order );
-		$action  = new Actions\Convert_Dropp_Order_Ids_To_Consignments_Action( $adapter );
-		$action->handle();
 	}
 
 	/**

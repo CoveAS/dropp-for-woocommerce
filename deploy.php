@@ -192,6 +192,7 @@ $cleaner->removeFiles([
 	'deploy.md',
 	'CONTRIBUTING.md',
 	'CLAUDE.md',
+	'CLAUDE.local.md',
 	'package.json',
 	'package.lock',
 	'webpack.mix.js',

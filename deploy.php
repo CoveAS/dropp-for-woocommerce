@@ -189,6 +189,7 @@ $cleaner->removeFiles([
 	'deploy.php',
 	'dev-warnings.php',
 	'README.md',
+	'deploy.md',
 	'CONTRIBUTING.md',
 	'CLAUDE.md',
 	'package.json',

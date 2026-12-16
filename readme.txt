@@ -9,7 +9,7 @@ Requires PHP: 8.1
 Requires Plugins: woocommerce
 WC requires at least: 3.8.1
 WC tested up to: 11.3.1
-Stable tag: 2.1.19
+Stable tag: 2.1.20
 
 Seamlessly integrate your shipping with Dropp for delivery in Iceland using this WordPress plugin.
 Requires a Dropp account. Sign up [here](https://www.dropp.is/stofna-adgang).
@@ -66,6 +66,11 @@ In most cases yes, but we cannot guarantee compatability with every plugin.
 If you experience any problems using this plugin alongside another plugin then please create a support ticket.
 
 == Changelog ==
+
+= 2.1.20 =
+
+* Security fix: the admin AJAX actions now require a user who can edit shop orders and a valid nonce. Before this fix, a logged-in customer could read consignment details and shipping labels of other orders
+* The consignment menu opens above the meta box, and the status spinner shows on the card while the menu loads
 
 = 2.1.19 =
 

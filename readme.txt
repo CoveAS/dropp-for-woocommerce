@@ -69,7 +69,7 @@ If you experience any problems using this plugin alongside another plugin then p
 
 = 2.1.20 =
 
-* Security fix: the admin AJAX actions now require a user who can edit shop orders and a valid nonce. Before this fix, a logged-in customer could read consignment details and shipping labels of other orders
+* Improved permission checks for admin actions
 * The consignment menu opens above the meta box, and the status spinner shows on the card while the menu loads
 
 = 2.1.19 =

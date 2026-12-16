@@ -344,14 +344,15 @@ class Ajax {
 		$consignment_id = filter_input( INPUT_GET, 'consignment_id', FILTER_DEFAULT );
 		$consignment    = Dropp_Consignment::find( $consignment_id );
 		try {
-			$api       = new API();
-			$api->test = $consignment->test;
-
 			// Search the API.
 			$remote_consignment = Dropp_Consignment::remote_find(
 				$consignment->shipping_item_id,
-				$consignment->dropp_order_id
+				$consignment->dropp_order_id,
+				$consignment->test
 			);
+			if ( ! $remote_consignment ) {
+				throw new Exception( __( 'Dropp could not find this consignment.', 'dropp-for-woocommerce' ) );
+			}
 			if ( $remote_consignment->status != $consignment->status ) {
 				$consignment->status = $remote_consignment->status;
 				$consignment->save();

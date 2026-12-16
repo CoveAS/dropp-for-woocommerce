@@ -565,6 +565,12 @@ class Dropp_Consignment extends Model {
 	 * @return Dropp_Consignment|null Decoded json, string body or raw response object.
 	 */
 	public static function remote_find( $shipping_item_id, $dropp_order_id, $test = null ): ?Dropp_Consignment {
+		// A blank ID would request GET orders/, which the API rejects with 405.
+		if ( ! is_string( $dropp_order_id ) || trim( $dropp_order_id ) === '' ) {
+			return null;
+		}
+		$dropp_order_id = trim( $dropp_order_id );
+
 		// Instantiate a new consignment.
 		$consignment                   = new self();
 		$consignment->shipping_item_id = $shipping_item_id;

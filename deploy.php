@@ -194,7 +194,7 @@ $cleaner->removeFiles([
 	'CLAUDE.md',
 	'CLAUDE.local.md',
 	'package.json',
-	'package.lock',
+	'package-lock.json',
 	'webpack.mix.js',
 ]);
 
